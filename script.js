@@ -1,19 +1,48 @@
-// Wait for the document to load
-document.addEventListener('DOMContentLoaded', () => {
-    
-    const quoteButton = document.getElementById('quoteBtn');
+// 1. Sticky Header & Menu Toggle
+const header = document.getElementById('header');
+const hamburger = document.getElementById('hamburger');
+const navLinks = document.getElementById('nav-links');
 
-    // Simple interaction: Alert or redirect when button is clicked
-    quoteButton.addEventListener('click', () => {
-        // You can change this to redirect to an email or a form
-        const email = "dingiswayoprojects@gmail.com";
-        const subject = "Quote Request for Panelbeating";
-        
-        window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}`;
-        
-        console.log("Redirecting to email client...");
+window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 50);
+});
+
+hamburger.addEventListener('click', () => {
+    navLinks.classList.toggle('active');
+    hamburger.querySelector('i').classList.toggle('fa-bars');
+    hamburger.querySelector('i').classList.toggle('fa-times');
+});
+
+// 2. Testimonial Carousel
+let slideIndex = 0;
+const slides = document.querySelectorAll('.testimonial-slide');
+
+function autoCarousel() {
+    slides.forEach(s => s.classList.remove('active'));
+    slideIndex = (slideIndex + 1) % slides.length;
+    slides[slideIndex].classList.add('active');
+}
+setInterval(autoCarousel, 4000);
+
+// 3. Scroll Reveal for About Section
+const reveal = () => {
+    const reveals = document.querySelectorAll('.reveal-left, .reveal-right');
+    reveals.forEach(r => {
+        const top = r.getBoundingClientRect().top;
+        if (top < window.innerHeight - 150) r.classList.add('active-reveal');
     });
+};
+window.addEventListener('scroll', reveal);
+reveal(); // Run on load
 
-    // Console message to verify JS is linked correctly
-    console.log("Panelbeating Placeholder Loaded Successfully.");
+// 4. WhatsApp Form
+document.getElementById('whatsappForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const name = document.getElementById('name').value;
+    const car = document.getElementById('carModel').value;
+    const service = document.getElementById('service').value;
+    const damage = document.getElementById('damage').value;
+    const phoneNumber = "0613513831";
+    const message = `*Dingiswayo Projects Quote*%0A*Client:* ${name}%0A*Vehicle:* ${car}%0A*Service:* ${service}%0A*Damage:* ${damage}`;
+    window.open(`https://wa.me/${phoneNumber}?text=${message}`, '_blank');
 });
